@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tin Học: Bài 3.3 - Giải Pháp Tối Ưu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Lexend', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Scratch Block Styles - High Fidelity */
+        .scratch-block {
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            margin: 4px 0;
+            font-size: 0.85rem;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+        .events { background-color: #FFBF00; border: 1px solid #E6AC00; } 
+        .control { background-color: #FFAB19; border: 1px solid #CF8B17; }
+        .sensing { background-color: #4CBFE6; border: 1px solid #2E8EB8; }
+        .operators { background-color: #59C059; border: 1px solid #389438; }
+        .looks { background-color: #9966FF; border: 1px solid #855CD6; }
+
+        .scratch-input {
+            background: white;
+            color: black;
+            border-radius: 12px;
+            padding: 1px 10px;
+            margin: 0 5px;
+            font-weight: normal;
+            min-width: 40px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .scratch-dropdown {
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+            padding: 1px 6px;
+            margin: 0 4px;
+        }
+
+        /* Layout helpers */
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800">
+
+    <!-- Hero Header -->
+    <header class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-600 text-white py-16 px-6 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-10 opacity-10">
+            <i class="fas fa-code text-[15rem]"></i>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <nav class="flex space-x-4 mb-8">
+                <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase">Tin học 4</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase">Chương 3</span>
+            </nav>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight leading-tight">
+                Triển khai & Bảo vệ <br><span class="text-yellow-400">Giải pháp Tối ưu</span>
+            </h1>
+            <p class="text-indigo-100 text-lg max-w-2xl">
+                Làm thế nào để xây dựng một chương trình đăng nhập thông minh và chứng minh được tính hiệu quả của nó trước mọi người?
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto py-12 px-6">
+        
+        <!-- Navigation Menu -->
+        <div class="flex flex-wrap gap-3 mb-12">
+            <a href="#tiet1-2" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition-all shadow-sm">Tiết 1 & 2: Lập trình Scratch</a>
+            <a href="#tiet3" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-xl font-bold hover:bg-slate-600 hover:text-white transition-all shadow-sm">Tiết 3: Kiểm thử (Tester)</a>
+            <a href="#tiet4" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-xl font-bold hover:bg-slate-600 hover:text-white transition-all shadow-sm">Tiết 4: Thuyết trình & Bảo vệ</a>
+        </div>
+
+        <!-- TIẾT 1 & 2: CHI TIẾT -->
+        <section id="tiet1-2" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="bg-indigo-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-2xl shadow-lg mr-6">1-2</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Xây dựng chương trình Đăng nhập</h2>
+                    <p class="text-slate-500 font-medium">Hiện thực hóa thuật toán bằng ngôn ngữ lập trình trực quan</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Column 1: Các khối lệnh chủ chốt -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="section-card !p-6 bg-white border-l-4 border-yellow-400">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center">
+                            <i class="fas fa-shapes mr-2 text-yellow-500"></i> Các khối lệnh cần nhớ
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase mb-2">1. Sự kiện & Bắt đầu</p>
+                                <div class="scratch-block events">when green flag clicked</div>
+                            </div>
+                            
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase mb-2">2. Nhận dữ liệu (Input)</p>
+                                <div class="scratch-block sensing">ask <span class="scratch-input">Nhập mật khẩu:</span> and wait</div>
+                                <div class="scratch-block sensing">answer</div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase mb-2">3. Điều khiển (Control)</p>
+                                <div class="scratch-block control block">if <span class="scratch-input"></span> then</div>
+                                <div class="scratch-block control block">else</div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase mb-2">4. Phép toán (Operators)</p>
+                                <div class="scratch-block operators"><span class="scratch-input"></span> = <span class="scratch-input"></span></div>
+                                <div class="scratch-block operators"><span class="scratch-input"></span> and <span class="scratch-input"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2 & 3: Chi tiết triển khai -->
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="section-card">
+                        <h3 class="text-xl font-bold mb-4 text-indigo-600">Cách triển khai "THÔNG MINH"</h3>
+                        <p class="text-slate-600 mb-6">Thay vì hỏi từng câu một cách rời rạc, hãy sử dụng tư duy tối ưu để gộp các điều kiện lại.</p>
+                        
+                        <div class="bg-slate-900 rounded-2xl p-8 shadow-inner overflow-x-auto">
+                            <!-- Scratch Script Representation -->
+                            <div class="flex flex-col items-start space-y-1">
+                                <div class="scratch-block events">when green flag clicked</div>
+                                <div class="scratch-block sensing">ask <span class="scratch-input">Tên đăng nhập là gì?</span> and wait</div>
+                                <div class="scratch-block looks">set [Tên v] to (answer)</div>
+                                <div class="scratch-block sensing">ask <span class="scratch-input">Mật khẩu là gì?</span> and wait</div>
+                                <div class="scratch-block control w-full">
+                                    if 
+                                    <span class="scratch-block operators mx-2" style="box-shadow:none; padding:4px 8px; font-size:0.75rem">
+                                        <span class="scratch-block operators" style="box-shadow:none; padding:4px 8px; font-size:0.7rem; border:1px solid #389438">(Tên) = [vinschool]</span>
+                                        <span class="mx-2">and</span>
+                                        <span class="scratch-block operators" style="box-shadow:none; padding:4px 8px; font-size:0.7rem; border:1px solid #389438">(answer) = [123456]</span>
+                                    </span>
+                                    then
+                                </div>
+                                <div class="pl-8 flex flex-col items-start space-y-1 border-l-4 border-orange-400/30 ml-4">
+                                    <div class="scratch-block looks">say [Đăng nhập thành công! Chào mừng bạn!] for (2) seconds</div>
+                                </div>
+                                <div class="scratch-block control">else</div>
+                                <div class="pl-8 flex flex-col items-start space-y-1 border-l-4 border-orange-400/30 ml-4">
+                                    <div class="scratch-block looks">say [Sai thông tin rồi. Vui lòng thử lại!] for (2) seconds</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 grid sm:grid-cols-2 gap-6">
+                            <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                                <h4 class="font-bold text-indigo-700 mb-2 underline">Tại sao dùng "and"?</h4>
+                                <ul class="text-sm text-slate-600 space-y-2">
+                                    <li>- Giảm số lượng khối lệnh (Code gọn hơn).</li>
+                                    <li>- Máy tính kiểm tra đồng thời cả 2 điều kiện.</li>
+                                    <li>- Bảo mật tốt hơn: Người dùng không biết họ sai ở Tên hay Mật khẩu.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                                <h4 class="font-bold text-emerald-700 mb-2 underline">Mẹo từ chuyên gia:</h4>
+                                <ul class="text-sm text-slate-600 space-y-2">
+                                    <li>- Sử dụng <b>Biến số (Variables)</b> để lưu trữ Tên đăng nhập.</li>
+                                    <li>- Luôn có khối <b>else</b> để xử lý trường hợp người dùng nhập sai.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIẾT 3: TESTER -->
+        <section id="tiet3" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="bg-slate-700 text-white w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-2xl shadow-lg mr-6 text-pink-400">3</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Kiểm thử - Tìm kiếm "Lỗ hổng"</h2>
+                    <p class="text-slate-500 font-medium">Đặt mình vào vai người dùng để phá hỏng chương trình</p>
+                </div>
+            </div>
+
+            <div class="section-card border-t-8 border-pink-500">
+                <p class="text-slate-600 mb-8">Một lập trình viên giỏi là một người có thể dự đoán trước những lỗi mà người dùng sẽ mắc phải.</p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                        <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Đầu vào lạ</h4>
+                        <p class="text-sm text-slate-500">Người dùng để trống ô nhập hoặc nhập ký tự đặc biệt (!@#$).</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Số lần thử</h4>
+                        <p class="text-sm text-slate-500">Chương trình có cho phép nhập sai vô hạn lần không? Có cần giới hạn?</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 card-hover">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Tốc độ phản hồi</h4>
+                        <p class="text-sm text-slate-500">Chương trình hiện thông báo ngay lập tức hay bị chậm (lag)?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIẾT 4: BẢO VỆ -->
+        <section id="tiet4" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="bg-indigo-800 text-white w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-2xl shadow-lg mr-6 text-yellow-400">4</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Thuyết trình & Bảo vệ giải pháp</h2>
+                    <p class="text-slate-500 font-medium">Sử dụng lập luận chặt chẽ để chứng minh sự tối ưu</p>
+                </div>
+            </div>
+
+            <div class="section-card bg-indigo-900 text-white">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-shield-alt mr-2 text-yellow-400"></i> Công thức Lập luận Tối ưu (CER Model)
+                </h3>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-none w-8 h-8 rounded-full bg-yellow-400 text-indigo-900 flex items-center justify-center font-bold">C</div>
+                        <div>
+                            <h4 class="font-bold text-yellow-400">Khẳng định (Claim)</h4>
+                            <p class="text-indigo-100 opacity-80 italic">"Chương trình của nhóm con là tối ưu nhất vì nó xử lý thông minh và tốc độ nhanh."</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-none w-8 h-8 rounded-full bg-yellow-400 text-indigo-900 flex items-center justify-center font-bold">E</div>
+                        <div>
+                            <h4 class="font-bold text-yellow-400">Bằng chứng (Evidence)</h4>
+                            <p class="text-indigo-100 opacity-80 italic">"Khi chạy thử nghiệm, chương trình chỉ mất 1 khối lệnh 'and' thay vì 2 khối 'if' lồng nhau, tiết kiệm được thời gian xử lý."</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-none w-8 h-8 rounded-full bg-yellow-400 text-indigo-900 flex items-center justify-center font-bold">R</div>
+                        <div>
+                            <h4 class="font-bold text-yellow-400">Giải thích (Reasoning)</h4>
+                            <p class="text-indigo-100 opacity-80 italic">"Dựa trên kiến thức về logic toán học, việc gộp điều kiện giúp CPU hoạt động hiệu quả hơn và mã nguồn dễ bảo trì hơn."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-indigo-700">
+                    <p class="text-sm font-bold uppercase tracking-widest text-indigo-300 mb-4">3 Tiêu chí bình chọn giải pháp tốt nhất:</p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-white/10 px-4 py-2 rounded-lg border border-white/20 text-xs">Độ bền (Ít lỗi)</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-lg border border-white/20 text-xs">Tốc độ xử lý</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-lg border border-white/20 text-xs">Sự thông minh (Xử lý input lạ)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Summary Checklist -->
+        <section class="bg-white p-10 rounded-[32px] shadow-xl border border-indigo-50 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-5">
+                <i class="fas fa-check-double text-[15rem]"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">🎯 Bạn đã sẵn sàng cho tiết học tới?</h2>
+            <div class="grid md:grid-cols-2 gap-4 relative z-10">
+                <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-2xl">
+                    <i class="fas fa-check text-green-500"></i>
+                    <p class="text-sm">Em đã hiểu cách dùng khối <b>ask</b> và <b>answer</b>.</p>
+                </div>
+                <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-2xl">
+                    <i class="fas fa-check text-green-500"></i>
+                    <p class="text-sm">Em biết cách ghép lệnh <b>and</b> để tối ưu code.</p>
+                </div>
+                <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-2xl">
+                    <i class="fas fa-check text-green-500"></i>
+                    <p class="text-sm">Em đã chuẩn bị tinh thần để bị bạn bè "phản biện".</p>
+                </div>
+                <div class="flex items-center space-x-3 p-4 bg-slate-50 rounded-2xl">
+                    <i class="fas fa-check text-green-500"></i>
+                    <p class="text-sm">Em có thể giải thích thuật toán bằng mô hình <b>CER</b>.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-16 mt-20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <p class="text-slate-400 text-sm mb-4">Môn Tin Học - Chương trình tối ưu hóa giải pháp</p>
+            <p class="text-xl font-medium italic">"Mã nguồn có thể giống nhau, nhưng tư duy tối ưu làm nên sự khác biệt."</p>
+            <div class="mt-10 text-[10px] text-slate-500 uppercase tracking-widest">
+                Vinschool Grand Park &copy; 2024
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
